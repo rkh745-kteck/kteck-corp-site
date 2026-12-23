@@ -8,8 +8,8 @@
    ▶ 카카오톡 문의 연결 방법 (기능 1)
      - 카카오 채널 주소:  kakao.channelUrl  예) "https://pf.kakao.com/_abcde"
      - 카카오 오픈채팅 주소: kakao.openChatUrl 예) "https://open.kakao.com/o/sXXXXXX"
-     - 둘 다 비워 두면, 버튼을 눌렀을 때 전화·이메일 문의 안내 창이 뜹니다.
-     - 채널 주소를 넣는 순간 사이트 전 페이지의 플로팅 버튼이 그 주소로 연결됩니다.
+     - 지금은 카카오톡 채널 홈(https://pf.kakao.com/_IHleT)으로 연결되어 있습니다.
+     - 주소를 바꾸면 사이트 전 페이지의 카카오톡 문의 버튼(플로팅 버튼·문의하기 카드)이 그 주소로 연결됩니다.
    ========================================================= */
 window.KTECK_CONFIG = {
   company: {
@@ -28,7 +28,7 @@ window.KTECK_CONFIG = {
 
   /* ---- 카카오톡 문의 (기능 1) ---- */
   kakao: {
-    channelUrl: "",       // 카카오톡 채널 주소
+    channelUrl: "https://pf.kakao.com/_IHleT",   // 카카오톡 채널 「실내공기질,대기질장비 판매업체 케이텍」
     openChatUrl: ""       // 카카오톡 오픈채팅방 주소
   },
 

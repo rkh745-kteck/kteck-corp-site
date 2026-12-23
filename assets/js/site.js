@@ -64,25 +64,17 @@
 
   /* ---------- kakao float (기능 1) ---------- */
   function initKakao() {
-    var btn = $(".kakao-float__btn");
-    var sheet = $(".kakao-sheet");
-    if (!btn) return;
-
-    if (KAKAO_URL) {
+    if (!KAKAO_URL) return;
+    $$(".kakao-float__btn").forEach(function (btn) {
       btn.setAttribute("data-mode", "link");
-      btn.addEventListener("click", function () { window.open(KAKAO_URL, "_blank", "noopener"); });
-    } else {
-      btn.setAttribute("data-mode", "sheet");
-      btn.addEventListener("click", function () { if (sheet) sheet.classList.add("is-open"); });
-    }
-    if (sheet) {
-      var close = $(".kakao-sheet__close", sheet);
-      if (close) close.addEventListener("click", function () { sheet.classList.remove("is-open"); });
-      sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.classList.remove("is-open"); });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") sheet.classList.remove("is-open");
-      });
-    }
+      if (btn.tagName === "A") {
+        btn.setAttribute("href", KAKAO_URL);
+        btn.setAttribute("target", "_blank");
+        btn.setAttribute("rel", "noopener noreferrer");
+      } else {
+        btn.addEventListener("click", function () { window.open(KAKAO_URL, "_blank", "noopener,noreferrer"); });
+      }
+    });
   }
 
   /* ---------- 케이텍몰 · 연락처 링크 채우기 ---------- */
@@ -93,6 +85,12 @@
     $$("[data-directions]").forEach(function (a) { a.href = CFG.links.directions || "#"; });
     $$("[data-tel]").forEach(function (a) { a.href = "tel:" + String(CFG.company.tel || "").replace(/[^0-9+]/g, ""); });
     $$("[data-mail]").forEach(function (a) { a.href = "mailto:" + (CFG.company.email || ""); });
+    $$("[data-kakao]").forEach(function (a) {
+      if (!KAKAO_URL) return;
+      a.href = KAKAO_URL;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    });
     $$("[data-mail-text]").forEach(function (el) { el.textContent = CFG.company.email || ""; });
     $$("[data-tel-text]").forEach(function (el) { el.textContent = CFG.company.tel || ""; });
     $$("[data-address]").forEach(function (el) { el.textContent = CFG.company.address || ""; });
