@@ -167,28 +167,43 @@
     render();
   }
 
-  /* ---------- 문의 폼 → 메일 ---------- */
+  /* ---------- 문의 폼 → 메일 발송 (FormSubmit) ---------- */
   function initForm() {
     var form = $("#contactForm");
     if (!form) return;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = form.elements;
-      var subject = "[홈페이지 문의] " + (f.category.value || "제품 문의") + " — " + (f.name.value || "");
-      var body = [
-        "성함/회사명: " + f.name.value,
-        "연락처: " + f.phone.value,
-        "이메일: " + f.email.value,
-        "문의 분야: " + f.category.value,
-        "",
-        f.message.value,
-        "",
-        "— k-teck.co.kr 문의 폼에서 보냄"
-      ].join("\n");
-      window.location.href = "mailto:" + CFG.company.email +
-        "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var btn = form.querySelector('button[type="submit"]');
       var note = $("#formNote");
-      if (note) note.style.display = "block";
+      var subject = "[홈페이지 문의] " + (f.category.value || "제품 문의") + " — " + (f.name.value || "");
+      if (btn) { btn.disabled = true; btn.textContent = "보내는 중…"; }
+      fetch("https://formsubmit.co/ajax/" + CFG.company.email, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: f.name.value,
+          phone: f.phone.value,
+          email: f.email.value,
+          category: f.category.value,
+          message: f.message.value,
+          _subject: subject,
+          _template: "table",
+          _captcha: "false"
+        })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        if (data && (data.success === "true" || data.success === true)) {
+          form.reset();
+          if (note) { note.style.display = "block"; note.innerHTML = "<b>문의가 발송됐습니다.</b> 확인 후 연락드리겠습니다."; }
+        } else { throw new Error("send failed"); }
+      }).catch(function () {
+        if (note) {
+          note.style.display = "block";
+          note.innerHTML = "발송에 실패했습니다. <b>" + CFG.company.email + "</b> 으로 직접 보내주시거나 전화로 문의해 주세요.";
+        }
+      }).finally(function () {
+        if (btn) { btn.disabled = false; btn.textContent = "메일로 보내기"; }
+      });
     });
   }
 
