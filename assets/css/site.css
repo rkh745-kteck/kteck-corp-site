@@ -501,8 +501,8 @@ p { margin: 0; }
 .info-table th, .info-table td { text-align: left; padding: 15px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .info-table th { width: 150px; color: var(--muted); font-weight: 700; background: transparent; }
 .info-list { display: grid; gap: 14px; }
-.info-list li { display: flex; gap: 12px; font-size: 15px; color: var(--muted); }
-.info-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); margin-top: 9px; flex: none; }
+.info-list li { position: relative; padding-left: 18px; font-size: 15px; color: var(--muted); line-height: 1.6; }
+.info-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); }
 .info-list li b { color: var(--text); }
 
 .stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
