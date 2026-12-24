@@ -502,8 +502,8 @@ function renderRail(){
   rail.innerHTML = list.map(function(p, i){
     var detailNo = {"K2027B":15,"FRD-500":31,"BMW-P2.5":29,"G701 PLUS":32,"G70A":33,"G601 PLUS":34,"Air Bag Sampler":65,"GSP-400FTK":21,"MEZUS 610":49,"Serinus® 10":50,"M200":19,"APK1500":55,"APK2600":57,"SC-202":41,"PET BAG":69,"테프론 홀더":74}[p.model.replace(/<[^>]+>/g,"")];
     var pageCat = {indoor:"iaq", stack:"stack", odor:"odor", ambient:"air", lab:"lab", noise:"noise", consum:"consum"}[p.cat];
-    var href = detailNo ? "https://kteckmall.cafe24.com/product/detail.html?product_no=" + detailNo : "products.html?cat=" + pageCat;
-    return '<a class="card" href="' + href + '" target="_blank" rel="noopener">' +
+    var href = detailNo ? "product.html?id=" + detailNo : "products.html?cat=" + pageCat;
+    return '<a class="card" href="' + href + '">' +
       '<div class="top"><span class="chip">' + catName[p.cat] + '</span><span class="idx">' + String(i+1).padStart(2,"0") + " / " + String(list.length).padStart(2,"0") + '</span></div>' +
       '<div class="model">' + p.model + '</div>' +
       '<div class="name">' + p.name + '</div>' +
