@@ -143,11 +143,11 @@
       cards.forEach(function (card) {
         var cats = (card.getAttribute("data-cats") || "").split(" ");
         var hay = card.getAttribute("data-search") || "";
-        var ok = (state.cat === "all" || cats.indexOf(state.cat) > -1) && (!q || hay.indexOf(q) > -1);
+        var ok = q ? hay.indexOf(q) > -1 : (state.cat === "all" || cats.indexOf(state.cat) > -1);
         card.style.display = ok ? "" : "none";
         if (ok) shown++;
       });
-      if (title) title.textContent = state.cat === "all" ? "전체 제품" : catLabel(state.cat);
+      if (title) title.textContent = q ? "\uAC80\uC0C9 \uACB0\uACFC" : (state.cat === "all" ? "\uC804\uCCB4 \uC81C\uD488" : catLabel(state.cat));
       if (count) count.textContent = shown + "종";
       if (empty) empty.style.display = shown ? "none" : "block";
       syncChips();
