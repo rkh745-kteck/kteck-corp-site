@@ -248,7 +248,7 @@
     </a>
     <nav class="main" aria-label="주요 메뉴">
       <a href="#cats">제품군</a>
-      <a href="#products">대표 제품</a>
+      <a href="products.html">제품소개</a>
       <a href="#process">공급 방식</a>
       <a href="#contact">문의</a>
     </nav>
@@ -325,7 +325,7 @@
           <div class="sec-no">01 — PRODUCT LINES</div>
           <h2>일곱 갈래,<br>빠짐없이 챙깁니다</h2>
         </div>
-        <p class="sec-sub">제품군을 누르면 아래 대표 제품이 그 갈래로 좁혀집니다. 다시 누르면 전체로 돌아갑니다.</p>
+        <p class="sec-sub">제품군을 누르면 그 카테고리의 전체 제품 목록으로 이동합니다.</p>
       </div>
       <div class="cats" id="catList"></div>
     </div>
@@ -348,7 +348,7 @@
     </div>
     <div class="wrap">
       <div class="rail" id="rail" tabindex="0" aria-label="대표 제품 목록"></div>
-      <div class="rail-hint">DRAG / SCROLL →</div>
+      <div class="rail-hint">DRAG / SCROLL → &nbsp;·&nbsp; <a href="products.html" style="color:var(--yel);font-weight:700">전체 제품 64종 카테고리별로 보기 →</a></div>
     </div>
   </section>
 
@@ -477,6 +477,8 @@ CATS.forEach(function(c, i){
     '<span class="ex">' + c.ex.replace(/\n/g, "<br>") + '</span>' +
     '<span class="arr">→</span>';
   b.addEventListener("click", function(){
+    var pageCat = {indoor:"iaq", stack:"stack", odor:"odor", ambient:"air", lab:"lab", noise:"noise", consum:"consum"}[c.id];
+    if (pageCat) { window.location.href = "products.html?cat=" + pageCat; return; }
     activeCat = (activeCat === c.id) ? null : c.id;
     Array.prototype.forEach.call(catList.children, function(el, j){
       var on = CATS[j].id === activeCat;
