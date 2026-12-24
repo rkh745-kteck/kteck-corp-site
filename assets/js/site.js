@@ -167,7 +167,7 @@
     render();
   }
 
-  /* ---------- 문의 폼 → 메일 발송 (FormSubmit) ---------- */
+  /* ---------- 문의 폼 → 메일 발송 (Splitforms) ---------- */
   function initForm() {
     var form = $("#contactForm");
     if (!form) return;
@@ -178,19 +178,18 @@
       var note = $("#formNote");
       var subject = "[홈페이지 문의] " + (f.category.value || "제품 문의") + " — " + (f.name.value || "");
       if (btn) { btn.disabled = true; btn.textContent = "보내는 중…"; }
-      fetch("https://formsubmit.co/ajax/" + CFG.company.email, {
+      var params = new URLSearchParams({
+        name: f.name.value,
+        phone: f.phone.value,
+        email: f.email.value,
+        category: f.category.value,
+        message: f.message.value,
+        subject: subject
+      });
+      fetch("https://splitforms.com/f/" + CFG.company.email, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          name: f.name.value,
-          phone: f.phone.value,
-          email: f.email.value,
-          category: f.category.value,
-          message: f.message.value,
-          _subject: subject,
-          _template: "table",
-          _captcha: "false"
-        })
+        headers: { "Accept": "application/json" },
+        body: params
       }).then(function (r) { return r.json(); }).then(function (data) {
         if (data && (data.success === "true" || data.success === true)) {
           form.reset();
