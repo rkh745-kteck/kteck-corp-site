@@ -170,7 +170,7 @@ var CAT_LABEL = {iaq:"실내공기질 장비",stack:"굴뚝·연소가스 장비
   document.getElementById("detailTitle").textContent = p.model + " " + p.name;
   document.getElementById("detailDesc").textContent = p.desc;
   document.getElementById("detailCat").textContent = p.cats.map(function(c){return CAT_LABEL[c]||c;}).join(" · ");
-  document.getElementById("detailCert").innerHTML = p.cert ? '<span class="badge badge--cert">형식승인</span>' : "";
+  document.getElementById("detailCert").innerHTML = p.cert ? '<span class="badge badge--cert" style="font-size:14px;padding:6px 14px">✓ 형식승인</span>' : "";
   document.getElementById("rowModel").textContent = p.model;
   document.getElementById("rowMaker").textContent = p.maker || "케이텍 문의";
   var img = document.getElementById("detailImg");
