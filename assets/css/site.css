@@ -318,8 +318,9 @@ p { margin: 0; }
   display: flex; flex-direction: column; transition: .25s ease;
 }
 .pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-m); border-color: var(--line-strong); }
-.pcard__media { position: relative; background: #f6f8fa; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: 18px; }
-.pcard__media img { max-height: 100%; width: auto; object-fit: contain; transition: transform .35s ease; }
+.pcard__media { position: relative; background: #fbf7ef; height: 150px; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pcard__media img { max-width: 72%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform .35s ease; }
+@media (max-width: 640px) { .pcard__media { height: 110px; padding: 10px; } }
 .pcard:hover .pcard__media img { transform: scale(1.04); }
 .pcard__body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .pcard__model { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }

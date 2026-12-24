@@ -118,10 +118,10 @@
     var title = $("#resultTitle");
     var count = $("#resultCount");
     var empty = $("#empty");
-    var state = { cat: "all", q: "" };
+    var state = { cat: "iaq", q: "" };
 
     var params = new URLSearchParams(window.location.search);
-    if (params.get("cat")) state.cat = params.get("cat");
+    if (params.get("cat") && chips.some(function (x) { return x.getAttribute("data-cat") === params.get("cat"); })) state.cat = params.get("cat");
     if (params.get("q")) state.q = params.get("q");
     if (search) search.value = state.q;
 
