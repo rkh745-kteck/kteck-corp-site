@@ -601,3 +601,14 @@ p { margin: 0; }
 .detail-rows dt { font-size: 13px; font-weight: 800; color: var(--muted-2); }
 .detail-rows dd { margin: 0; font-weight: 600; }
 @media (max-width: 820px) { .detail-grid { grid-template-columns: 1fr; } .detail-media { min-height: 240px; } .detail-media img { max-height: 260px; } }
+
+/* detail body lists: left markers, hanging indent */
+#detailBody h3 { margin: 28px 0 12px; font-size: 17px; font-weight: 900; color: #2b2118; border-left: 4px solid #e89b00; padding-left: 10px; }
+#detailBody ul { list-style: none; margin: 0 0 8px; padding: 0; }
+#detailBody li { position: relative; padding: 7px 0 7px 26px; border-bottom: 1px dashed #ecd9b8; color: #4a3a2a; line-height: 1.55; }
+#detailBody li:last-child { border-bottom: 0; }
+#detailBody li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 8px; height: 8px; border-radius: 2px; background: #e89b00; }
+#detailBody p { color: #4a3a2a; line-height: 1.65; }
+#detailBody table { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: 14.5px; }
+#detailBody th, #detailBody td { border: 1px solid #ecd9b8; padding: 9px 12px; text-align: left; vertical-align: top; }
+#detailBody th { background: #fff2de; font-weight: 800; white-space: nowrap; }
