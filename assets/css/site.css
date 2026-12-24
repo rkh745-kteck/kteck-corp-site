@@ -110,8 +110,8 @@ p { margin: 0; }
 .btn--primary:hover { background: var(--yellow-deep); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(255, 212, 0, .3); }
 .btn--dark { background: var(--navy-800); color: #fff; }
 .btn--dark:hover { background: var(--navy-700); transform: translateY(-2px); box-shadow: var(--shadow-m); }
-.btn--ghost { border-color: rgba(255, 255, 255, .32); color: #fff; }
-.btn--ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+.btn--ghost { border-color: var(--line-strong); color: var(--text); }
+.btn--ghost:hover { border-color: #e89b00; color: #b87700; }
 .btn--outline { border-color: var(--line-strong); color: var(--text); background: #fff; }
 .btn--outline:hover { border-color: var(--navy-800); }
 .btn--sm { height: 42px; padding: 0 18px; font-size: 14px; }
